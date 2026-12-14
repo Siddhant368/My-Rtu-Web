@@ -1,143 +1,115 @@
-* {
+.signup-form {
+  width: 100%;
+}
+
+.signup-heading {
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #0f172a;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
 }
 
-/* BACKGROUND */
-.auth-page {
-  height: 100vh;
+.signup-intro {
+  margin: 8px 0 22px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.signup-form .auth-field {
+  margin-bottom: 13px;
+}
+
+.signup-form .auth-input {
+  height: 44px;
+}
+
+.signup-terms {
+  margin: 1px 0 18px;
+}
+
+.signup-terms .auth-check-label {
+  align-items: flex-start;
+  line-height: 1.55;
+}
+
+.signup-terms .auth-checkbox {
+  margin-top: 1px;
+}
+
+.signup-terms .auth-link {
+  font-size: inherit;
+}
+
+.password-strength {
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: radial-gradient(circle at top, #0f172a, #0b1220);
-  overflow: hidden;
-  position: relative;
+  gap: 9px;
+  margin: -5px 0 12px;
 }
 
-/* floating glow effects */
-.auth-page::before,
-.auth-page::after {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.3;
-  animation: floatGlow 6s infinite ease-in-out;
+.password-strength-bars {
+  display: flex;
+  flex: 1;
+  gap: 4px;
 }
 
-.auth-page::before {
-  background: #8b5cf6;
-  top: 10%;
-  left: 10%;
+.password-strength-bars span {
+  height: 3px;
+  flex: 1;
+  border-radius: 4px;
+  background: #e2e8f0;
+  transition: background 160ms ease;
 }
 
-.auth-page::after {
+.password-strength-bars .strength-weak {
+  background: #ef4444;
+}
+
+.password-strength-bars .strength-fair {
+  background: #f59e0b;
+}
+
+.password-strength-bars .strength-good {
   background: #3b82f6;
-  bottom: 10%;
-  right: 10%;
 }
 
-@keyframes floatGlow {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-40px) scale(1.1); }
+.password-strength-bars .strength-strong {
+  background: #22c55e;
 }
 
-/* FORM CARD */
-.auth-form {
-  width: 380px;
-  padding: 40px;
-  border-radius: 18px;
-
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-
-  color: white;
-  text-align: center;
-
-  animation: fadeIn 0.8s ease;
+.password-strength-label {
+  min-width: 39px;
+  color: #94a3b8;
+  font-size: 9px;
+  text-align: right;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+.signup-switch {
+  margin-top: 18px;
+}
+
+@media (max-height: 760px) and (min-width: 801px) {
+  .auth-panel {
+    padding-top: 35px;
+    padding-bottom: 48px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .signup-heading {
+    font-size: 27px;
   }
-}
 
-/* TITLE */
-.auth-form h2 {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 20px;
-}
+  .signup-intro {
+    margin-bottom: 16px;
+  }
 
-/* INPUTS */
-.auth-form input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 12px;
+  .signup-form .auth-field {
+    margin-bottom: 10px;
+  }
 
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
-
-  background: rgba(255,255,255,0.05);
-  color: white;
-
-  outline: none;
-  transition: 0.3s;
-}
-
-/* focus effect */
-.auth-form input:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139,92,246,0.2);
-}
-
-/* BUTTON */
-.auth-form button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-
-  border: none;
-  border-radius: 12px;
-
-  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-  color: white;
-
-  font-weight: 600;
-  cursor: pointer;
-
-  transition: 0.3s;
-}
-
-/* hover */
-.auth-form button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(139,92,246,0.3);
-}
-
-/* disabled */
-.auth-form button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* RESPONSIVE */
-@media (max-width: 500px) {
-  .auth-form {
-    width: 90%;
-    padding: 30px;
+  .signup-terms {
+    margin-bottom: 13px;
   }
 }

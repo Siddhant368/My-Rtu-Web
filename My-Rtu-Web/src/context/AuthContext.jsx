@@ -10,14 +10,20 @@ export default function AuthProvider({ children }) {
   useEffect(() => {
     const initAuth = () => {
       try {
-        const token = localStorage.getItem("token");
-        const storedUser = localStorage.getItem("user");
+        const persistentAuth = localStorage.getItem("token") && localStorage.getItem("user");
+        const storage = persistentAuth ? localStorage : sessionStorage;
+        const token = storage.getItem("token");
+        const storedUser = storage.getItem("user");
 
         if (token && storedUser) {
           setUser(JSON.parse(storedUser));
         }
       } catch (err) {
-        localStorage.clear();
+        console.error("Unable to restore the saved user session", err);
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("user");
       } finally {
         setLoading(false);
       }
@@ -27,21 +33,28 @@ export default function AuthProvider({ children }) {
   }, []);
 
   // LOGIN
-  const login = (data) => {
+  const login = (data, rememberMe = true) => {
     if (!data?.token || !data?.user) {
       console.error("Invalid login response");
       return;
     }
 
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
+    const storage = rememberMe ? localStorage : sessionStorage;
+    const otherStorage = rememberMe ? sessionStorage : localStorage;
+    otherStorage.removeItem("token");
+    otherStorage.removeItem("user");
+    storage.setItem("token", data.token);
+    storage.setItem("user", JSON.stringify(data.user));
 
     setUser(data.user);
   };
 
   // LOGOUT
   const logout = () => {
-    localStorage.clear();
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
     setUser(null);
   };
 
